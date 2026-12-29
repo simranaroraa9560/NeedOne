@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NeedOne connects local cricket players looking for games with teams looking for players in Delhi NCR.">
+<title>NeedOne — Find your game. Find your player.</title>
+<style>
+:root{--ink:#111827;--muted:#667085;--line:#e5e7eb;--bg:#f7f8fa;--card:#fff;--accent:#111827;--green:#16a34a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{text-decoration:none;color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 20px}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:25px;font-weight:850;letter-spacing:-1px}.logo span{color:var(--green)}
+.navlink{font-size:14px;color:var(--muted)}
+.hero{padding:65px 0 45px;text-align:center;background:linear-gradient(180deg,#fff 0%,#f7f8fa 100%)}
+.badge{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#475467;font-size:13px;font-weight:650}
+h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-4px;margin:22px auto 18px;max-width:850px}
+.hero p{max-width:650px;margin:0 auto;color:var(--muted);font-size:18px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:30px 0 18px}.btn{border:0;border-radius:12px;padding:14px 20px;font-size:15px;font-weight:750;cursor:pointer;display:inline-block}.primary{background:#111827;color:white}.secondary{background:white;border:1px solid var(--line)}
+.note{font-size:12px;color:#98a2b3}
+.section{padding:60px 0}.section h2{text-align:center;font-size:34px;letter-spacing:-1.5px;margin:0 0 10px}.section>p{text-align:center;color:var(--muted);max-width:650px;margin:0 auto 30px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}.icon{font-size:28px}.card h3{margin:12px 0 7px}.card p{color:var(--muted);margin:0}
+.match{background:#111827;color:#fff;border-radius:24px;padding:28px}.match small{color:#aab2bf}.match h3{margin:5px 0 15px;font-size:23px}.matchgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.pill{background:#202938;border-radius:12px;padding:11px;color:#d7dce3;font-size:14px}.join{margin-top:18px;background:#fff;color:#111827}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}.num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#111827;color:#fff;font-weight:800}
+.cta{background:#eaf7ee;border:1px solid #ccebd4;border-radius:24px;text-align:center;padding:42px 20px}.cta h2{margin-bottom:8px}
+footer{padding:35px 0;color:#98a2b3;font-size:13px;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(17,24,39,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.open{display:flex}.modalbox{width:min(620px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:20px;padding:24px}.modalhead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#f2f4f7;border-radius:9px;width:36px;height:36px;font-size:20px;cursor:pointer}
+form{display:grid;gap:13px;margin-top:15px}label{font-size:13px;font-weight:700}input,select,textarea{width:100%;margin-top:6px;padding:12px 13px;border:1px solid #d0d5dd;border-radius:10px;font:inherit;background:#fff}textarea{min-height:85px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.success{display:none;padding:15px;border-radius:12px;background:#ecfdf3;color:#067647;font-size:14px}
+@media(max-width:760px){.cards,.steps{grid-template-columns:1fr}.two{grid-template-columns:1fr}h1{letter-spacing:-2.5px}.hero{padding-top:40px}.section{padding:45px 0}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav><div class="logo">Need<span>One</span></div><a class="navlink" href="#how">How it works</a></nav>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<div class="wrap">
+<span class="badge">Currently testing in Delhi / NCR</span>
+<h1>Find your game.<br>Find your player.</h1>
+<p>Someone cancelled your match? Or you're free this weekend but don't have a team? NeedOne connects local cricket players with games that need them.</p>
+<div class="actions">
+<button class="btn primary" onclick="openModal('player')">🏏 I WANT TO PLAY</button>
+<button class="btn secondary" onclick="openModal('captain')">👥 I NEED A PLAYER</button>
+</div>
+<div class="note">Free during the initial Delhi/NCR pilot.</div>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap">
+<h2>What problem are we solving?</h2>
+<p>No more asking five WhatsApp groups, calling friends, or playing one player short.</p>
+<div class="cards">
+<div class="card"><div class="icon">🏏</div><h3>Looking for a game?</h3><p>Tell us your area, availability and playing level. We'll help match you with a nearby game.</p></div>
+<div class="card"><div class="icon">🚨</div><h3>Need a player?</h3><p>Post your match requirement and reach suitable players nearby when your team is short.</p></div>
+<div class="card"><div class="icon">⭐</div><h3>Build your reputation</h3><p>As the service grows, players can build a record of attendance and reliability.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap">
+<div class="match">
+<small>EXAMPLE MATCH</small>
+<h3>Sunday Cricket — Need 1 Player</h3>
+<div class="matchgrid">
+<div class="pill">📍 Rajouri Garden · 2.4 km</div>
+<div class="pill">🕖 Sunday · 7:00 AM</div>
+<div class="pill">🏏 Leather ball · Intermediate</div>
+<div class="pill">💰 ₹350 contribution</div>
+</div>
+<button class="btn join" onclick="openModal('player')">Request to join</button>
+</div>
+</div>
+</section>
+
+<section class="section" id="how">
+<div class="wrap">
+<h2>How NeedOne works</h2>
+<p>Simple for players. Simple for captains.</p>
+<div class="steps">
+<div class="step"><div class="num">1</div><h3>Tell us what you need</h3><p>Share your location, date, time and cricket preferences.</p></div>
+<div class="step"><div class="num">2</div><h3>We match you</h3><p>We connect nearby players and teams with compatible requirements.</p></div>
+<div class="step"><div class="num">3</div><h3>Play</h3><p>Confirm the details and show up. That's it.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap">
+<div class="cta">
+<h2>Ready for your next game?</h2>
+<p>Join the first NeedOne cricket community in Delhi/NCR.</p>
+<div class="actions">
+<button class="btn primary" onclick="openModal('player')">I WANT TO PLAY</button>
+<button class="btn secondary" onclick="openModal('captain')">I NEED A PLAYER</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>© 2026 NeedOne · Delhi/NCR pilot · Find your game. Find your player.</footer>
+
+<div class="modal" id="modal">
+<div class="modalbox">
+<div class="modalhead"><div><h2 id="modalTitle" style="margin:0"></h2><p id="modalSub" style="margin:5px 0;color:#667085"></p></div><button class="close" onclick="closeModal()">×</button></div>
+
+<form id="playerForm">
+<div class="two">
+<label>Name<input name="name" required></label>
+<label>WhatsApp number<input name="phone" inputmode="tel" required></label>
+</div>
+<div class="two">
+<label>Area/locality<input name="area" placeholder="e.g. Rajouri Garden" required></label>
+<label>Age<input name="age" type="number" min="13" max="80" required></label>
+</div>
+<div class="two">
+<label>Ball type<select name="ball"><option>Leather ball</option><option>Tennis ball</option><option>Box cricket</option><option>Any</option></select></label>
+<label>Skill level<select name="skill"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+</div>
+<div class="two">
+<label>Playing role<select name="role"><option>All-rounder</option><option>Batsman</option><option>Bowler</option><option>Wicketkeeper</option><option>Flexible</option></select></label>
+<label>Travel radius<select name="radius"><option>3 km</option><option>5 km</option><option>10 km</option><option>Anywhere in Delhi/NCR</option></select></label>
+</div>
+<label>Preferred availability<select name="availability"><option>Saturday morning</option><option>Saturday evening</option><option>Sunday morning</option><option>Sunday evening</option><option>Flexible</option></select></label>
+<label>Anything else?<textarea name="notes" placeholder="e.g. Prefer leather ball, can travel to West Delhi"></textarea></label>
+<div class="success" id="successPlayer">Thanks! Your details are ready. We'll connect you with a suitable game on WhatsApp.</div>
+<button class="btn primary" type="submit">Find Me a Game →</button>
+</form>
+
+<form id="captainForm" style="display:none">
+<div class="two">
+<label>Captain name<input name="name" required></label>
+<label>WhatsApp number<input name="phone" inputmode="tel" required></label>
+</div>
+<div class="two">
+<label>Ground/area<input name="area" placeholder="e.g. Rajouri Garden" required></label>
+<label>Players needed<input name="needed" type="number" min="1" max="10" value="1" required></label>
+</div>
+<div class="two">
+<label>Date<input name="date" type="date" required></label>
+<label>Start time<input name="time" type="time" required></label>
+</div>
+<div class="two">
+<label>Ball type<select name="ball"><option>Leather ball</option><option>Tennis ball</option><option>Box cricket</option></select></label>
+<label>Skill level<select name="skill"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+</div>
+<div class="two">
+<label>Player role<select name="role"><option>Any</option><option>Batsman</option><option>Bowler</option><option>All-rounder</option><option>Wicketkeeper</option></select></label>
+<label>Contribution per player<input name="fee" type="number" min="0" placeholder="₹350" required></label>
+</div>
+<label>How urgent?<select name="urgency"><option>More than 2 days before</option><option>Within 24 hours</option><option>Last-minute / ASAP</option></select></label>
+<label>Notes<textarea name="notes" placeholder="Any specific requirement"></textarea></label>
+<div class="success" id="successCaptain">Thanks! Your match requirement is ready. We'll contact you on WhatsApp to start finding players.</div>
+<button class="btn primary" type="submit">Find Me a Player →</button>
+</form>
+</div>
+</div>
+
+<script>
+/*
+  BEFORE LAUNCH:
+  1) Replace the value below with your WhatsApp number in international format,
+     without + or spaces. Example for an Indian number: 919876543210
+  2) Upload this folder to Netlify, Vercel, GitHub Pages, or any static host.
+*/
+const OWNER_WHATSAPP = "919953996330";
+
+const modal=document.getElementById('modal');
+const pf=document.getElementById('playerForm');
+const cf=document.getElementById('captainForm');
+
+function openModal(type){
+  modal.classList.add('open');
+  const player=type==='player';
+  document.getElementById('modalTitle').textContent=player?'Find Me a Game':'Find Me a Player';
+  document.getElementById('modalSub').textContent=player?'Tell us when and where you want to play.':'Tell us about the match and the player you need.';
+  pf.style.display=player?'grid':'none';
+  cf.style.display=player?'none':'grid';
+  document.getElementById('successPlayer').style.display='none';
+  document.getElementById('successCaptain').style.display='none';
+}
+function closeModal(){modal.classList.remove('open')}
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+
+function sendToWhatsApp(text){
+  if(OWNER_WHATSAPP==="REPLACE_WITH_YOUR_WHATSAPP_NUMBER"){
+    alert("Please add your WhatsApp number in index.html before launching.");
+    return;
+  }
+  window.open("https://wa.me/"+OWNER_WHATSAPP+"?text="+encodeURIComponent(text),"_blank");
+}
+function formText(form,title){
+  const d=new FormData(form);
+  let s="*NeedOne — "+title+"*\\n\\n";
+  for(const [k,v] of d.entries()) if(v) s+=k.replace(/_/g," ")+": "+v+"\\n";
+  s+="\\nSubmitted from NeedOne website.";
+  return s;
+}
+pf.addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('successPlayer').style.display='block';
+  sendToWhatsApp(formText(pf,"Player looking for a game"));
+});
+cf.addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('successCaptain').style.display='block';
+  sendToWhatsApp(formText(cf,"Captain needs player(s)"));
+});
+</script>
+</body>
+</html>
